@@ -46,6 +46,7 @@
   let sourceFiles=[], templateFile=null;
   const formatSize = bytes => bytes < 1048576 ? Math.max(1,Math.round(bytes/1024))+' KB' : (bytes/1048576).toFixed(1)+' MB';
   const isBlank = value => value===null || value===undefined;
+  const sameFile = (a,b) => a && b && a.name===b.name && a.size===b.size && a.lastModified===b.lastModified;
   const normalizeHeader = value => String(value===null || value===undefined ? '' : value).trim().replace(/\s+/g,' ').toLowerCase();
 
   function setStatus(message,kind='info',details=[]) {
@@ -162,7 +163,7 @@
     if(typeof XLSX==='undefined')return setStatus('The XLSX library could not be loaded. Check your internet connection and reload the page.','error');
     if(!templateFile)return setStatus('Choose a template workbook first.','error');
     if(!sourceFiles.length)return setStatus('Choose at least one source workbook.','error');
-    if(sourceFiles.includes(templateFile))return setStatus('The template is also selected as a source file. Remove it from the source list.','error');
+    if(sourceFiles.some(file=>sameFile(file,templateFile)))return setStatus('The template is also selected as a source file. Remove it from the source list.','error');
     mergeButton.disabled=true;mergeButton.textContent='Validating workbooks…';
     try{
       setStatus('Reading the template and checking its first worksheet…','info');
