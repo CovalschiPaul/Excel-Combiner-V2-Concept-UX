@@ -4,7 +4,7 @@ A browser-based companion to the [Python Excel Combiner](https://github.com/Cova
 
 ## Run locally
 
-Download or clone this repository, then open `index.html` in a modern browser. The [browser app source](./index.html) is a static page; it does not need a build step. The SheetJS XLSX parser (Community Edition 0.18.5) is loaded from jsDelivr, so an internet connection is required when opening the app.
+Download or clone this repository, then open `index.html` in a modern browser. The [browser app source](./index.html) is a static page; it does not need a build step. The SheetJS Community Edition 0.20.3 XLSX parser is loaded from the official SheetJS CDN, so an internet connection is required when opening the app. See the [standalone browser installation docs](https://docs.sheetjs.com/docs/getting-started/installation/standalone/) for the dependency details.
 
 ## How to use it
 
@@ -27,7 +27,7 @@ Files are read and processed locally in the browser. Workbook contents are not u
 
 ## Important limitations
 
-This is a browser implementation of the same workflow, not a web wrapper around the Python code. It uses the pinned SheetJS Community Edition 0.18.5 browser build from a CDN (Apache-2.0) and currently keeps parsed rows in browser memory. For very large workbooks, use the Python desktop/CLI application, which streams rows to a temporary output workbook. The browser version should be treated as a convenient local companion rather than a replacement for the desktop tool for large batches.
+This is a browser implementation of the same workflow, not a web wrapper around the Python code. It uses the pinned SheetJS Community Edition 0.20.3 browser build from the official CDN (Apache-2.0) and currently keeps parsed rows in browser memory. For very large workbooks, use the Python desktop/CLI application, which streams rows to a temporary output workbook. The browser version should be treated as a convenient local companion rather than a replacement for the desktop tool for large batches.
 
 ## Preview
 
