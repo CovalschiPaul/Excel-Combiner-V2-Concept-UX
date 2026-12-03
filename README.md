@@ -1,30 +1,43 @@
-# Excel Combiner V2 — UX Concept
+# Excel Combiner V2 — Browser Companion
 
-A UX case study reimagining the interface for **Excel Combiner**, a Python tool for batch-merging Excel workbooks.
+A browser-based companion to the [Python Excel Combiner](https://github.com/CovalschiPaul/Excel-Combiner). It follows the real application's template-driven workflow: select source workbooks, choose a template, validate the headers, then download a combined \`.xlsx\` file.
 
-The original GUI worked, but gave users little feedback before processing. This redesign focuses on making the workflow understandable before anything runs:
+## Open the app
 
-- **Pre-flight file review:** show selected workbooks and their readiness before combining.
-- **Plain-language settings:** make the combine method, output name, and header handling explicit.
-- **Actionable feedback:** replace vague completion messages with a clear preview and result summary.
+**[Open the browser app](./index.html)** — download or clone this repository and open \`index.html\` in a modern browser. The SheetJS XLSX parser is loaded from jsDelivr, so an internet connection is required when opening the app.
+
+## How to use it
+
+1. Select one or more source \`.xlsx\` workbooks, or drag them into the source area.
+2. Select the template \`.xlsx\` workbook. Its first worksheet's first row defines the output headers and order.
+3. Set the output filename.
+4. Choose **Validate and download**. If any source workbook has missing, extra or duplicate headers, the batch is rejected and no file is downloaded.
+
+Files are read and processed locally in the browser. Workbook contents are not uploaded to a server. Unlike the desktop application, the browser cannot scan an arbitrary local folder, so source files must be selected manually.
+
+## Matching behavior
+
+- Reads the first worksheet from each source workbook.
+- Matches headers ignoring case, leading/trailing whitespace and repeated whitespace.
+- Reorders columns to match the template.
+- Skips fully empty rows and retains duplicate data rows.
+- Rejects missing/extra/duplicate headers and data beyond the header row.
+- Writes formula expressions as text rather than recalculating them.
+- Exports values only; Excel formatting, charts, merged cells and additional worksheets are not copied.
+
+## Important limitations
+
+This is a browser implementation of the same workflow, not a web wrapper around the Python code. It uses a pinned SheetJS Community Edition browser build from a CDN and currently keeps parsed rows in browser memory. For very large workbooks, use the Python desktop/CLI application, which streams rows to a temporary output workbook. The browser version should be treated as a convenient local companion rather than a replacement for the desktop tool for large batches.
 
 ## Preview
 
-![Excel Combiner V2 interface preview](./assets/excel-combiner-preview.svg)
-
-**[Open the interactive HTML prototype](./index.html)**
-
-The prototype runs locally in your browser and demonstrates file selection, drag-and-drop, status feedback, and combine settings. It is a UX demonstration only: it does not read, merge, upload, or export workbook contents, and it is not connected to the production Python application.
+![Excel Combiner V2 browser app preview](./assets/excel-combiner-preview.svg)
 
 ## Project structure
 
-- `index.html` — self-contained interactive prototype
-- `assets/excel-combiner-preview.svg` — static interface preview for the README
+- \`index.html\` — responsive browser application
+- \`assets/excel-combiner-preview.svg\` — README preview
 
-## Run it
+## Related project
 
-Download or clone this repository and open `index.html` in a modern browser. No build tools or dependencies are required.
-
-## Scope
-
-This repository presents the **interface concept**, not the underlying Excel-merging engine. The prototype uses sample filenames and simulated preview feedback so reviewers can explore the intended interaction without installing Python dependencies.
+[Python Excel Combiner repository](https://github.com/CovalschiPaul/Excel-Combiner)
