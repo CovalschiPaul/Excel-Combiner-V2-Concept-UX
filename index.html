@@ -2,27 +2,198 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Excel Combiner — Interface Concept</title>
+<meta name="description" content="Local browser companion for the Excel Combiner template-based XLSX merge.">
+<title>Excel Combiner — Template-based XLSX merge</title>
 <style>
-:root{--ink:#17231f;--muted:#75817b;--line:#e4e9e5;--green:#16764b;--pale:#edf6f0;--bg:#f4f6f4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-.shell{max-width:1120px;margin:36px auto;padding:0 22px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}.brand{display:flex;gap:12px;align-items:center;font-weight:750;font-size:17px}.mark{width:36px;height:36px;border-radius:10px;background:#176d47;color:white;display:grid;place-items:center;font-weight:800}.tag{color:var(--muted);font-size:12px}.pill{border:1px solid var(--line);border-radius:20px;padding:7px 12px;color:#526058;background:white;font-size:12px}
-h1{font-size:28px;letter-spacing:-.7px;margin:0 0 5px}.intro{color:var(--muted);margin:0 0 25px}.layout{display:grid;grid-template-columns:1.35fr .85fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 5px 18px #17231f08}.panel h2{font-size:15px;margin:0 0 15px}.drop{border:1.5px dashed #b9c9bf;border-radius:12px;padding:26px 15px;text-align:center;background:#fbfdfb}.drop strong{display:block;margin:7px 0 3px}.drop p{margin:0 0 13px;color:var(--muted);font-size:12px}.btn{border:0;border-radius:8px;padding:9px 14px;background:var(--green);color:white;font-weight:650;cursor:pointer}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}.filelist{margin-top:18px}.file{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #eef1ee}.file:last-child{border:0}.xlsx{width:34px;height:38px;border-radius:7px;background:#e8f4ec;color:#16764b;display:grid;place-items:center;font-size:10px;font-weight:800}.fname{font-weight:650;font-size:13px}.meta{font-size:11px;color:var(--muted)}.status{margin-left:auto;font-size:11px;color:#16764b;background:#edf6f0;padding:4px 8px;border-radius:20px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.stat{background:#f7f9f7;border-radius:9px;padding:11px}.stat b{display:block;font-size:19px}.stat span{font-size:10px;color:var(--muted)}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:650;margin-bottom:6px}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink)}.check{display:flex;gap:9px;align-items:center;font-size:12px;color:#536058;margin:14px 0}.run{width:100%;margin-top:9px;padding:12px}.notice{font-size:11px;color:var(--muted);margin-top:12px}.result{display:none;margin-top:14px;padding:13px;border-radius:9px;background:var(--pale);color:#176d47;font-size:12px}.result.show{display:block}.footer{color:#8a948e;font-size:11px;text-align:center;margin:20px 0}@media(max-width:760px){.layout{grid-template-columns:1fr}.shell{margin:20px auto}.top{align-items:flex-start;gap:12px}.pill{white-space:nowrap}}
-</style></head>
-<body><main class="shell">
-<header class="top"><div class="brand"><div class="mark">X</div><div>Excel Combiner <div class="tag">Batch workbook utility</div></div></div><div class="pill">Interface concept · V2</div></header>
-<h1>Bring your workbooks together.</h1><p class="intro">Add files, review their status, choose how they should be combined, and see what will happen before you start.</p>
-<div class="layout"><section class="panel"><h2>1. Your files <span class="tag" id="fileCount">(3 files ready)</span></h2>
-<div class="drop" id="drop"><div style="font-size:25px">↥</div><strong>Drop Excel files here</strong><p>or browse from your computer · .xlsx and .xls</p><button class="btn secondary" id="browse">Choose files</button><input id="picker" type="file" accept=".xlsx,.xls,.xlsm" multiple hidden></div>
-<div class="filelist" id="files"><div class="file"><div class="xlsx">XLSX</div><div><div class="fname">January_Sales.xlsx</div><div class="meta">248 KB · Sheet1 · Ready to combine</div></div><span class="status">Ready</span></div><div class="file"><div class="xlsx">XLSX</div><div><div class="fname">February_Sales.xlsx</div><div class="meta">312 KB · Sheet1 · Ready to combine</div></div><span class="status">Ready</span></div><div class="file"><div class="xlsx">XLSX</div><div><div class="fname">March_Sales.xlsx</div><div class="meta">196 KB · Sheet1 · Ready to combine</div></div><span class="status">Ready</span></div></div>
-<div class="summary"><div class="stat"><b id="totalFiles">3</b><span>Files selected</span></div><div class="stat"><b>756 KB</b><span>Combined size</span></div><div class="stat"><b style="color:#16764b">Ready</b><span>Pre-flight status</span></div></div></section>
-<aside class="panel"><h2>2. Combine settings</h2><div class="field"><label for="mode">Combine method</label><select id="mode"><option>Append rows into one sheet</option><option>Combine matching sheet names</option><option>Place each workbook in a separate sheet</option></select></div><div class="field"><label for="output">Output file name</label><input id="output" value="Combined_Sales.xlsx"></div><div class="field"><label for="headers">Header handling</label><select id="headers"><option>Use headers from first file</option><option>Keep headers from every file</option></select></div><label class="check"><input type="checkbox" checked> Skip completely empty rows</label><label class="check"><input type="checkbox"> Add source filename column</label><button class="btn run" id="run">Preview combine</button><div class="result" id="result"><strong>Preview prepared</strong><br>3 workbooks queued · Output: <span id="outName">Combined_Sales.xlsx</span><br><span style="color:#527260">This is an interface prototype; no workbook data is processed or exported.</span></div><p class="notice">Files are shown locally in this prototype. No upload or server processing occurs.</p></aside></div>
-<p class="footer">Excel Combiner V2 · UX concept prototype · Not the production Python application</p></main>
+:root{color-scheme:light;--ink:#17231f;--muted:#68756e;--line:#e1e8e3;--green:#176d47;--pale:#eaf4ed;--bg:#f4f7f4;--red:#a73535;--redbg:#fff0ef;--shadow:0 12px 32px #1b2b2010}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1080px;margin:34px auto;padding:0 22px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:17px}.mark{width:39px;height:39px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500}.tag{border:1px solid var(--line);border-radius:30px;background:#fff;padding:7px 12px;color:#526058;font-size:11px;white-space:nowrap}h1{font-size:30px;letter-spacing:-.8px;line-height:1.15;margin:0 0 8px}.lead{color:var(--muted);margin:0 0 26px;max-width:740px}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.8fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:var(--shadow)}.panel h2{font-size:15px;margin:0 0 4px}.hint{font-size:12px;color:var(--muted);margin:0 0 17px}.step{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:7px;background:var(--pale);color:var(--green);font-size:12px;font-weight:750;margin-right:8px}.file-count{font-size:11px;color:var(--muted);font-weight:500;margin-left:5px}
+.drop{border:1.5px dashed #b6c8bc;border-radius:11px;background:#fbfdfb;padding:24px 16px;text-align:center;transition:.15s}.drop.drag{background:var(--pale);border-color:var(--green)}.drop strong{display:block;margin:7px 0 3px}.drop p{margin:0 0 13px;color:var(--muted);font-size:12px}.btn{border:0;border-radius:8px;padding:10px 14px;background:var(--green);color:white;font-weight:700}.btn:hover{background:#105a39}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:white;border:1px solid var(--line);color:var(--ink)}.btn.secondary:hover{background:#f7faf7}.file-list{margin-top:13px}.empty{padding:15px 4px;color:#8a958e;font-size:12px;text-align:center}.file{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid #eef2ef}.file:last-child{border-bottom:0}.file-icon{width:34px;height:38px;display:grid;place-items:center;background:var(--pale);color:var(--green);border-radius:7px;font-size:9px;font-weight:800;flex:none}.file-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}.file-meta{font-size:11px;color:var(--muted)}.remove{margin-left:auto;border:0;background:transparent;color:#7a8780;font-size:18px;padding:4px 8px}.remove:hover{color:var(--red)}
+.template-box{border:1px solid var(--line);border-radius:10px;padding:13px;background:#fbfcfb}.template-row{display:flex;align-items:center;gap:10px}.template-copy{min-width:0}.template-copy strong{display:block;font-size:12px;overflow-wrap:anywhere}.template-copy span{display:block;font-size:11px;color:var(--muted)}.template-empty{font-size:12px;color:var(--muted)}.template-row .btn{margin-left:auto;white-space:nowrap}.field{margin:17px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.field input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);outline:none}.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #176d4716}.rules{padding:13px;border-radius:10px;background:#f7f9f7;margin:17px 0}.rules strong{font-size:12px}.rules ul{padding-left:17px;margin:7px 0 0;color:var(--muted);font-size:11px}.actions{display:flex;gap:9px;align-items:center;margin-top:18px}.actions .btn{flex:1;padding:12px}.status{display:none;margin-top:15px;padding:13px;border-radius:9px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.status.show{display:block}.status.info{background:#f0f5f1;color:#385d47}.status.error{background:var(--redbg);color:var(--red)}.status.success{background:var(--pale);color:var(--green)}.status.warning{background:#fff6e6;color:#8a5b13}.status-list{margin:9px 0 0;padding-left:17px}.privacy{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:11px;margin-top:15px}.privacy b{color:#526058}.footer{margin:20px 2px 0;color:#849087;font-size:11px;text-align:center}
+@media(max-width:780px){.shell{margin:22px auto;padding:0 14px 28px}.layout{grid-template-columns:1fr}.top{margin-bottom:25px}h1{font-size:26px}.panel{padding:18px}}@media(max-width:420px){.tag{display:none}.actions{flex-direction:column;align-items:stretch}.actions .btn{width:100%}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div class="brand"><div class="mark">X</div><div>Excel Combiner<small>Template-based workbook merge</small></div></div><div class="tag">Browser companion · V2</div></header>
+<h1>Combine workbooks. Keep your template order.</h1>
+<p class="lead">Choose source XLSX files, select the template that defines your columns, validate the batch and download one combined workbook. Files are processed in your browser.</p>
+<div class="layout">
+<section class="panel">
+<h2><span class="step">1</span>Source workbooks <span class="file-count" id="fileCount">0 selected</span></h2>
+<p class="hint">Select the XLSX files to merge. The first worksheet in each workbook is used.</p>
+<div class="drop" id="dropZone"><div aria-hidden="true" style="font-size:24px;color:var(--green)">↥</div><strong>Drop your workbooks here</strong><p>or select multiple .xlsx files from your computer</p><button class="btn secondary" type="button" id="browseSources">Choose source files</button><input id="sourcePicker" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" multiple hidden></div>
+<div class="file-list" id="sourceList"><div class="empty">No source files selected yet.</div></div>
+</section>
+<aside class="panel">
+<h2><span class="step">2</span>Template and output</h2><p class="hint">The template's first worksheet defines the final column names and order.</p>
+<div class="template-box"><div class="template-row"><div class="file-icon">XLSX</div><div class="template-copy" id="templateCopy"><div class="template-empty">No template selected</div></div><button class="btn secondary" type="button" id="browseTemplate">Choose</button><input id="templatePicker" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></div></div>
+<div class="field"><label for="outputName">Output filename</label><input id="outputName" type="text" value="Combined.xlsx" autocomplete="off" spellcheck="false"></div>
+<div class="rules"><strong>Merge rules</strong><ul><li>Headers match ignoring case and repeated/outer spaces.</li><li>Output columns follow the template's order.</li><li>Missing, extra or duplicate headers stop the entire export.</li><li>Blank rows are skipped; duplicate data rows are retained.</li><li>Only the first worksheet is read; styles are not copied.</li><li>Formula expressions are exported as text, not recalculated.</li></ul></div>
+<div class="actions"><button class="btn" id="mergeButton" type="button">Validate and download</button><button class="btn secondary" id="resetButton" type="button">Reset</button></div>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="privacy"><span aria-hidden="true">●</span><span><b>Local processing.</b> Workbook contents are read in this browser and are not uploaded to a server. The XLSX parser is loaded from a public CDN, so an internet connection is required to start the app.</span></div>
+</aside>
+</div>
+<p class="footer">Excel Combiner V2 · Browser implementation of the Excel Combiner template-mapping workflow</p>
+</main>
 <script>
-const picker=document.querySelector('#picker'),files=document.querySelector('#files'),count=document.querySelector('#fileCount'),total=document.querySelector('#totalFiles');
-document.querySelector('#browse').onclick=()=>picker.click();
-function addFiles(list){if(!list.length)return;files.innerHTML='';[...list].forEach(f=>{const row=document.createElement('div');row.className='file';const icon=document.createElement('div');icon.className='xlsx';icon.textContent='XLSX';const info=document.createElement('div');const name=document.createElement('div');name.className='fname';name.textContent=f.name;const meta=document.createElement('div');meta.className='meta';meta.textContent=Math.max(1,Math.round(f.size/1024))+' KB · Added locally';info.append(name,meta);const status=document.createElement('span');status.className='status';status.textContent='Added';row.append(icon,info,status);files.append(row)});total.textContent=list.length;count.textContent='('+list.length+' file'+(list.length===1?'':'s')+' selected)'}
-picker.onchange=()=>addFiles(picker.files);
-const drop=document.querySelector('#drop');['dragenter','dragover'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.style.background='#edf6f0'}));['dragleave','drop'].forEach(e=>drop.addEventListener(e,x=>{x.preventDefault();drop.style.background='#fbfdfb'}));drop.addEventListener('drop',e=>addFiles(e.dataTransfer.files));
-document.querySelector('#run').onclick=()=>{document.querySelector('#outName').textContent=document.querySelector('#output').value||'Combined_Sales.xlsx';document.querySelector('#result').classList.add('show')};
-</script></body></html>
+(() => {
+  const el = id => document.getElementById(id);
+  const sourcePicker=el('sourcePicker'), templatePicker=el('templatePicker'), sourceList=el('sourceList');
+  const fileCount=el('fileCount'), templateCopy=el('templateCopy'), outputName=el('outputName');
+  const mergeButton=el('mergeButton'), statusBox=el('status'), dropZone=el('dropZone');
+  let sourceFiles=[], templateFile=null;
+  const formatSize = bytes => bytes < 1048576 ? Math.max(1,Math.round(bytes/1024))+' KB' : (bytes/1048576).toFixed(1)+' MB';
+  const isBlank = value => value===null || value===undefined;
+  const normalizeHeader = value => String(value===null || value===undefined ? '' : value).trim().replace(/\s+/g,' ').toLowerCase();
+
+  function setStatus(message,kind='info',details=[]) {
+    statusBox.className='status show '+kind;
+    statusBox.textContent=message;
+    if(details.length) {
+      const list=document.createElement('ul'); list.className='status-list';
+      details.forEach(detail=>{const item=document.createElement('li');item.textContent=detail;list.append(item);});
+      statusBox.append(list);
+    }
+  }
+  function clearStatus(){statusBox.className='status';statusBox.textContent='';}
+  function renderSources(){
+    sourceList.replaceChildren();fileCount.textContent=sourceFiles.length+' selected';
+    if(!sourceFiles.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='No source files selected yet.';sourceList.append(empty);return;}
+    sourceFiles.forEach((file,index)=>{
+      const row=document.createElement('div');row.className='file';
+      const icon=document.createElement('div');icon.className='file-icon';icon.textContent='XLSX';
+      const copy=document.createElement('div');copy.style.minWidth='0';
+      const name=document.createElement('div');name.className='file-name';name.textContent=file.name;
+      const meta=document.createElement('div');meta.className='file-meta';meta.textContent=formatSize(file.size)+' · Waiting for validation';
+      copy.append(name,meta);
+      const remove=document.createElement('button');remove.className='remove';remove.type='button';remove.setAttribute('aria-label','Remove '+file.name);remove.textContent='×';
+      remove.addEventListener('click',()=>{sourceFiles.splice(index,1);renderSources();clearStatus();});
+      row.append(icon,copy,remove);sourceList.append(row);
+    });
+  }
+  function addSources(files){
+    const accepted=Array.from(files).filter(file=>file.name.toLowerCase().endsWith('.xlsx'));
+    const rejected=Array.from(files).filter(file=>!file.name.toLowerCase().endsWith('.xlsx'));
+    accepted.forEach(file=>{if(!sourceFiles.includes(file))sourceFiles.push(file);});
+    sourceFiles.sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
+    renderSources();clearStatus();
+    if(rejected.length)setStatus('Only .xlsx files are supported. Other selected files were ignored.','warning',rejected.map(file=>file.name));
+  }
+  el('browseSources').addEventListener('click',()=>sourcePicker.click());
+  sourcePicker.addEventListener('change',()=>{addSources(sourcePicker.files);sourcePicker.value='';});
+  el('browseTemplate').addEventListener('click',()=>templatePicker.click());
+  templatePicker.addEventListener('change',()=>{
+    const file=templatePicker.files && templatePicker.files[0];
+    if(file && file.name.toLowerCase().endsWith('.xlsx')){
+      templateFile=file;templateCopy.replaceChildren();
+      const name=document.createElement('strong');name.textContent=file.name;
+      const meta=document.createElement('span');meta.textContent=formatSize(file.size)+' · Template';
+      templateCopy.append(name,meta);clearStatus();
+    }else if(file){setStatus('The template must be an .xlsx workbook.','error');}
+    templatePicker.value='';
+  });
+  ['dragenter','dragover'].forEach(name=>dropZone.addEventListener(name,event=>{event.preventDefault();dropZone.classList.add('drag');}));
+  ['dragleave','drop'].forEach(name=>dropZone.addEventListener(name,event=>{event.preventDefault();dropZone.classList.remove('drag');}));
+  dropZone.addEventListener('drop',event=>addSources(event.dataTransfer.files));
+
+  async function loadWorkbook(file){
+    const buffer=await file.arrayBuffer();
+    return XLSX.read(buffer,{type:'array',cellFormula:true,cellDates:true,cellNF:false,cellStyles:false});
+  }
+  function firstSheet(workbook,fileName){
+    if(!workbook.SheetNames || !workbook.SheetNames.length)throw new Error(fileName+': workbook contains no worksheets.');
+    const sheet=workbook.Sheets[workbook.SheetNames[0]];
+    if(!sheet || !sheet['!ref'])throw new Error(fileName+': first worksheet is empty.');
+    return sheet;
+  }
+  function getCellValue(sheet,row,column){
+    const cell=sheet[XLSX.utils.encode_cell({r:row,c:column})];
+    if(!cell)return null;
+    if(cell.f)return '='+cell.f;
+    return cell.v===undefined?null:cell.v;
+  }
+  function getHeader(sheet,fileName){
+    const range=XLSX.utils.decode_range(sheet['!ref']),values=[];
+    for(let column=0;column<=range.e.c;column++)values.push(getCellValue(sheet,0,column));
+    while(values.length && isBlank(values[values.length-1]))values.pop();
+    const normalized=values.map(normalizeHeader);
+    if(!normalized.length || normalized.some(value=>!value) || new Set(normalized).size!==normalized.length)
+      throw new Error(fileName+': headers must be nonempty and unique (ignoring case/spacing).');
+    return {values,normalized,lastRow:range.e.r,lastColumn:range.e.c};
+  }
+  async function parseSource(file,expectedHeaders){
+    const workbook=await loadWorkbook(file),sheet=firstSheet(workbook,file.name),header=getHeader(sheet,file.name);
+    const missing=expectedHeaders.filter(name=>!header.normalized.includes(name));
+    const extra=header.normalized.filter(name=>!expectedHeaders.includes(name));
+    if(missing.length || extra.length)
+      throw new Error(file.name+': header mismatch. Missing: '+(missing.join(', ')||'none')+'; unexpected: '+(extra.join(', ')||'none')+'.');
+    const order=expectedHeaders.map(name=>header.normalized.indexOf(name)),rows=[];
+    for(let rowIndex=1;rowIndex<=header.lastRow;rowIndex++){
+      const row=[];
+      for(let column=0;column<=header.lastColumn;column++)row.push(getCellValue(sheet,rowIndex,column));
+      if(!row.some(value=>!isBlank(value)))continue;
+      if(row.slice(header.values.length).some(value=>!isBlank(value)))
+        throw new Error(file.name+': row '+(rowIndex+1)+' contains data beyond the header.');
+      rows.push(order.map(index=>row[index]===undefined?null:row[index]));
+      if(rows.length>1048575)throw new Error(file.name+': data exceeds Excel worksheet row limit.');
+    }
+    return rows;
+  }
+  function safeOutputName(value){
+    let name=value.trim().replace(/[\\/:*?"<>|]/g,'_');
+    if(!name)name='Combined.xlsx';
+    if(!name.toLowerCase().endsWith('.xlsx'))name+='.xlsx';
+    return name;
+  }
+  function downloadWorkbook(headers,rows,name){
+    const workbook=XLSX.utils.book_new(),worksheet=XLSX.utils.aoa_to_sheet([headers,...rows]);
+    const range=XLSX.utils.decode_range(worksheet['!ref']);
+    for(let row=range.s.r;row<=range.e.r;row++)for(let column=range.s.c;column<=range.e.c;column++){
+      const cell=worksheet[XLSX.utils.encode_cell({r:row,c:column})];
+      if(cell && typeof cell.v==='string')cell.t='s';
+    }
+    worksheet['!freeze']={xSplit:0,ySplit:1,topLeftCell:'A2',activePane:'bottomLeft',state:'frozen'};
+    XLSX.utils.book_append_sheet(workbook,worksheet,'Combined');
+    XLSX.writeFile(workbook,name,{compression:true});
+  }
+  mergeButton.addEventListener('click',async()=>{
+    if(typeof XLSX==='undefined')return setStatus('The XLSX library could not be loaded. Check your internet connection and reload the page.','error');
+    if(!templateFile)return setStatus('Choose a template workbook first.','error');
+    if(!sourceFiles.length)return setStatus('Choose at least one source workbook.','error');
+    if(sourceFiles.includes(templateFile))return setStatus('The template is also selected as a source file. Remove it from the source list.','error');
+    mergeButton.disabled=true;mergeButton.textContent='Validating workbooks…';
+    try{
+      setStatus('Reading the template and checking its first worksheet…','info');
+      const templateWorkbook=await loadWorkbook(templateFile);
+      const templateSheet=firstSheet(templateWorkbook,templateFile.name);
+      const templateHeader=getHeader(templateSheet,templateFile.name);
+      const allRows=[],errors=[];
+      for(let index=0;index<sourceFiles.length;index++){
+        const file=sourceFiles[index];
+        setStatus('Validating '+(index+1)+' of '+sourceFiles.length+': '+file.name,'info');
+        try{
+          const rows=await parseSource(file,templateHeader.normalized);
+          for(const row of rows)allRows.push(row);
+        }catch(error){errors.push(error.message||String(error));}
+        if(allRows.length>1048575)errors.push('Combined data exceeds Excel’s 1,048,575-row data limit.');
+      }
+      if(errors.length){setStatus('No workbook was downloaded. Fix the following validation errors and try again:','error',errors);return;}
+      if(!allRows.length){setStatus('No workbook was downloaded. The selected source files contain no data rows.','error');return;}
+      const name=safeOutputName(outputName.value);
+      downloadWorkbook(templateHeader.values,allRows,name);
+      setStatus('Finished. '+allRows.length.toLocaleString()+' data rows from '+sourceFiles.length+' workbook(s) were combined into '+name+'.','success');
+    }catch(error){setStatus('Could not create the combined workbook: '+(error.message||error),'error');}
+    finally{mergeButton.disabled=false;mergeButton.textContent='Validate and download';}
+  });
+  el('resetButton').addEventListener('click',()=>{
+    sourceFiles=[];templateFile=null;templateCopy.replaceChildren();
+    const empty=document.createElement('div');empty.className='template-empty';empty.textContent='No template selected';templateCopy.append(empty);
+    outputName.value='Combined.xlsx';renderSources();clearStatus();
+  });
+  renderSources();
+})();
+</script>
+</body>
+</html>
