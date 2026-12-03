@@ -1,15 +1,15 @@
 # Excel Combiner V2 — Browser Companion
 
-A browser-based companion to the [Python Excel Combiner](https://github.com/CovalschiPaul/Excel-Combiner). It follows the real application's template-driven workflow: select source workbooks, choose a template, validate the headers, then download a combined \`.xlsx\` file.
+A browser-based companion to the [Python Excel Combiner](https://github.com/CovalschiPaul/Excel-Combiner). It follows the real application's template-driven workflow: select source workbooks, choose a template, validate the headers, then download a combined `.xlsx` file.
 
 ## Open the app
 
-**[Open the browser app](./index.html)** — download or clone this repository and open \`index.html\` in a modern browser. The SheetJS XLSX parser is loaded from jsDelivr, so an internet connection is required when opening the app.
+**[Open the browser app](./index.html)** — download or clone this repository and open `index.html` in a modern browser. The SheetJS XLSX parser is loaded from jsDelivr, so an internet connection is required when opening the app.
 
 ## How to use it
 
-1. Select one or more source \`.xlsx\` workbooks, or drag them into the source area.
-2. Select the template \`.xlsx\` workbook. Its first worksheet's first row defines the output headers and order.
+1. Select one or more source `.xlsx` workbooks, or drag them into the source area.
+2. Select the template `.xlsx` workbook. Its first worksheet's first row defines the output headers and order.
 3. Set the output filename.
 4. Choose **Validate and download**. If any source workbook has missing, extra or duplicate headers, the batch is rejected and no file is downloaded.
 
@@ -35,8 +35,8 @@ This is a browser implementation of the same workflow, not a web wrapper around 
 
 ## Project structure
 
-- \`index.html\` — responsive browser application
-- \`assets/excel-combiner-preview.svg\` — README preview
+- `index.html` — responsive browser application
+- `assets/excel-combiner-preview.svg` — README preview
 
 ## Related project
 
