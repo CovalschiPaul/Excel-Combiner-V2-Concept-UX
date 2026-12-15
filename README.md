@@ -48,7 +48,7 @@ Use the following checks after changing the browser application:
 
 ## Hosted preview
 
-A GitHub Pages deployment workflow is configured. The public URL becomes shareable after the first successful deployment appears in the repository's Actions and Environments pages.
+A GitHub Pages deployment workflow is configured. Before running it, open **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**, then run **Deploy browser companion to GitHub Pages** from the Actions tab. The public URL becomes shareable after the first successful deployment.
 
 ## Preview
 
