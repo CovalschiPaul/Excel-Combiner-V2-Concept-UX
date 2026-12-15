@@ -48,8 +48,8 @@ test("prevents selecting the same workbook as both template and source", async (
     const source = document.querySelector("#sourcePicker");
     template.files = transfer.files;
     source.files = transfer.files;
-    template.dispatchEvent(new Event("change", { bubbles: true }));
     source.dispatchEvent(new Event("change", { bubbles: true }));
+    template.dispatchEvent(new Event("change", { bubbles: true }));
   });
   await expect(page.locator("#fileCount")).toHaveText("1 selected");
   await page.locator("#mergeButton").click();
