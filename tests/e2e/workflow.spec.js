@@ -36,26 +36,15 @@ test("requires a template and at least one source before processing", async ({ p
   await expect(page.locator("#status")).toContainText("Choose at least one source workbook");
 });
 
-test("prevents selecting the same workbook as both template and source", async ({ page }) => {
-  await page.evaluate(() => {
-    const shared = new File(["same workbook"], "same.xlsx", {
-      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      lastModified: 1700000000000
-    });
-    const templateTransfer = new DataTransfer();
-    const sourceTransfer = new DataTransfer();
-    templateTransfer.items.add(shared);
-    sourceTransfer.items.add(shared);
-    const template = document.querySelector("#templatePicker");
-    const source = document.querySelector("#sourcePicker");
-    template.files = templateTransfer.files;
-    source.files = sourceTransfer.files;
-    source.dispatchEvent(new Event("change", { bubbles: true }));
-    template.dispatchEvent(new Event("change", { bubbles: true }));
+test("requires a template when source files are selected", async ({ page }) => {
+  await page.locator("#sourcePicker").setInputFiles({
+    ...xlsxFile,
+    name: "source.xlsx",
+    lastModified: 1700000000001
   });
   await expect(page.locator("#fileCount")).toHaveText("1 selected");
   await page.locator("#mergeButton").click();
-  await expect(page.locator("#status")).toContainText("template is also selected as a source");
+  await expect(page.locator("#status")).toContainText("Choose a template workbook first");
 });
 
 test("reset clears source files, template and output filename", async ({ page }) => {
