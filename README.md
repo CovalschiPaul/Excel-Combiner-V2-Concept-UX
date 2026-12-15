@@ -46,6 +46,10 @@ Use the following checks after changing the browser application:
 9. Test a batch above 25 MiB and confirm the user can cancel or explicitly continue.
 10. Block the SheetJS CDN and confirm the app reports that the parser could not be loaded.
 
+## Hosted preview
+
+A GitHub Pages deployment workflow is configured. The public URL becomes shareable after the first successful deployment appears in the repository's Actions and Environments pages.
+
 ## Preview
 
 ![Excel Combiner V2 browser app preview](./assets/excel-combiner-preview.svg)
