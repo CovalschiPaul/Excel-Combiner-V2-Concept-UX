@@ -42,12 +42,14 @@ test("prevents selecting the same workbook as both template and source", async (
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
       lastModified: 1700000000000
     });
-    const transfer = new DataTransfer();
-    transfer.items.add(shared);
+    const templateTransfer = new DataTransfer();
+    const sourceTransfer = new DataTransfer();
+    templateTransfer.items.add(shared);
+    sourceTransfer.items.add(shared);
     const template = document.querySelector("#templatePicker");
     const source = document.querySelector("#sourcePicker");
-    template.files = transfer.files;
-    source.files = transfer.files;
+    template.files = templateTransfer.files;
+    source.files = sourceTransfer.files;
     source.dispatchEvent(new Event("change", { bubbles: true }));
     template.dispatchEvent(new Event("change", { bubbles: true }));
   });
