@@ -44,6 +44,7 @@
   const fileCount=el('fileCount'), templateCopy=el('templateCopy'), outputName=el('outputName');
   const mergeButton=el('mergeButton'), statusBox=el('status'), dropZone=el('dropZone');
   let sourceFiles=[], templateFile=null;
+  const MAX_RECOMMENDED_BATCH_BYTES = 25 * 1024 * 1024;
   const formatSize = bytes => bytes < 1048576 ? Math.max(1,Math.round(bytes/1024))+' KB' : (bytes/1048576).toFixed(1)+' MB';
   const isBlank = value => value===null || value===undefined;
   const sameFile = (a,b) => a && b && a.name===b.name && a.size===b.size && a.lastModified===b.lastModified;
@@ -77,7 +78,7 @@
   function addSources(files){
     const accepted=Array.from(files).filter(file=>file.name.toLowerCase().endsWith('.xlsx'));
     const rejected=Array.from(files).filter(file=>!file.name.toLowerCase().endsWith('.xlsx'));
-    accepted.forEach(file=>{if(!sourceFiles.includes(file))sourceFiles.push(file);});
+    accepted.forEach(file=>{if(!sourceFiles.some(existing=>sameFile(existing,file)))sourceFiles.push(file);});
     sourceFiles.sort((a,b)=>a.name.localeCompare(b.name,undefined,{sensitivity:'base'}));
     renderSources();clearStatus();
     if(rejected.length)setStatus('Only .xlsx files are supported. Other selected files were ignored.','warning',rejected.map(file=>file.name));
@@ -164,6 +165,11 @@
     if(!templateFile)return setStatus('Choose a template workbook first.','error');
     if(!sourceFiles.length)return setStatus('Choose at least one source workbook.','error');
     if(sourceFiles.some(file=>sameFile(file,templateFile)))return setStatus('The template is also selected as a source file. Remove it from the source list.','error');
+    const batchBytes = templateFile.size + sourceFiles.reduce((total,file)=>total+file.size,0);
+    if(batchBytes > MAX_RECOMMENDED_BATCH_BYTES && !window.confirm('This batch is '+formatSize(batchBytes)+'. The browser version keeps parsed rows in memory and may become slow or run out of memory. Continue anyway? For large batches, use the Python desktop application.')) {
+      setStatus('Merge cancelled. Use the desktop application for large workbooks.','warning');
+      return;
+    }
     mergeButton.disabled=true;mergeButton.textContent='Validating workbooks…';
     try{
       setStatus('Reading the template and checking its first worksheet…','info');

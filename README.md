@@ -18,6 +18,8 @@ Files are read and processed locally in the browser. Workbook contents are not u
 ## Matching behavior
 
 - Reads the first worksheet from each source workbook.
+- Warns before processing batches larger than 25 MiB because parsed workbook rows are held in browser memory.
+- Ignores repeated selections of the same source file.
 - Matches headers ignoring case, leading/trailing whitespace and repeated whitespace.
 - Reorders columns to match the template.
 - Skips fully empty rows and retains duplicate data rows.
@@ -28,6 +30,21 @@ Files are read and processed locally in the browser. Workbook contents are not u
 ## Important limitations
 
 This is a browser implementation of the same workflow, not a web wrapper around the Python code. It uses the pinned SheetJS Community Edition 0.20.3 browser build from the official CDN (Apache-2.0) and currently keeps parsed rows in browser memory. For very large workbooks, use the Python desktop/CLI application, which streams rows to a temporary output workbook. The browser version should be treated as a convenient local companion rather than a replacement for the desktop tool for large batches.
+
+## Browser QA checklist
+
+Use the following checks after changing the browser application:
+
+1. Select multiple valid `.xlsx` sources and a template with a different header order; confirm the downloaded workbook follows template order.
+2. Select a non-XLSX source; confirm it is rejected with a warning.
+3. Try missing, extra, duplicate, blank, and differently-cased headers.
+4. Include fully empty rows, duplicate data rows, and formula-looking text.
+5. Put a value beyond the declared header columns and confirm the entire batch is rejected.
+6. Select the template as a source and confirm processing is blocked.
+7. Select the same source twice and confirm it appears only once.
+8. Reset the form and confirm sources, template, output name, and status are cleared.
+9. Test a batch above 25 MiB and confirm the user can cancel or explicitly continue.
+10. Block the SheetJS CDN and confirm the app reports that the parser could not be loaded.
 
 ## Preview
 

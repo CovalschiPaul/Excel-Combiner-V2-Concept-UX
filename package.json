@@ -1,0 +1,12 @@
+{
+  "name": "excel-combiner-v2",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Browser smoke tests for the Excel Combiner companion",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}
