@@ -37,8 +37,20 @@ test("requires a template and at least one source before processing", async ({ p
 });
 
 test("prevents selecting the same workbook as both template and source", async ({ page }) => {
-  await page.locator("#templatePicker").setInputFiles(xlsxFile);
-  await page.locator("#sourcePicker").setInputFiles(xlsxFile);
+  await page.evaluate(() => {
+    const shared = new File(["same workbook"], "same.xlsx", {
+      type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      lastModified: 1700000000000
+    });
+    const transfer = new DataTransfer();
+    transfer.items.add(shared);
+    const template = document.querySelector("#templatePicker");
+    const source = document.querySelector("#sourcePicker");
+    template.files = transfer.files;
+    template.dispatchEvent(new Event("change", { bubbles: true }));
+    source.files = transfer.files;
+    source.dispatchEvent(new Event("change", { bubbles: true }));
+  });
   await expect(page.locator("#fileCount")).toHaveText("1 selected");
   await page.locator("#mergeButton").click();
   await expect(page.locator("#status")).toContainText("template is also selected as a source");
